@@ -1,0 +1,9 @@
+# Runs a single Kafka broker on your computer.
+# Start:  docker compose up -d
+# Stop:   docker compose down
+services:
+  kafka:
+    image: apache/kafka:latest
+    container_name: kafka
+    ports:
+      - "9092:9092"
