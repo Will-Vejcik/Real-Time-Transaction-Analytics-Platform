@@ -7,3 +7,14 @@ services:
     container_name: kafka
     ports:
       - "9092:9092"
+
+  mongodb:
+    image: mongo:8
+    container_name: mongodb
+    ports:
+      - "27017:27017"            # MongoDB's default port; connect with mongodb://localhost:27017
+    volumes:
+      - mongo-data:/data/db      # saves the database outside the container so it survives restarts
+
+volumes:
+  mongo-data:
